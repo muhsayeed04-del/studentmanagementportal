@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <tittle>student management portal</tittle>
+
+    <link rel="stylesheet"
+     href="{{url_for('static',filename='style.css') }}">
+
+
+</head>
+
+<body>
+    
+     <div class="container">
+
+           <h1>student management portal</h1>
+
+            <nav>
+       
+                <a href = "{{url_for('home')}}">home</a>
+
+                <a href = "{{url_for('add_student')}}">
+                    Add student
+                </a>
+
+            </nav>
+
+            {% with message = get_flashed_messages() %}
+
+                {% if message %}
+
+                    {% for message in message %}
+
+                         <p class="message">
+                             {{message}}
+
+                         </p>
+
+                    {% endfor %}
+
+                 
+                {% endif %}
+
+            {% endwith %}
+
+            {% block content %}
+
+            {% endblock %}
+              
+
+     </div>
+ </body>
+
+</html>
